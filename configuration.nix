@@ -3,31 +3,57 @@
   lib,
   pkgs,
   ...
-} @ args:
+}:
+let
+  keys = [
+    "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIyNIuS43iIfADlvlTeAVc3NRxNmj3o7aJ51CRNboYAx akmal@nixos-wsl"
+    "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHayddk7X3QujGd+MBR5VGg0/hTsEUkrBkcXsiAjFzI+ akmalmaulana915@gmail.com"
+  ];
+in
 {
   imports = [
     (modulesPath + "/installer/scan/not-detected.nix")
     (modulesPath + "/profiles/qemu-guest.nix")
-    ./disk-config.nix
   ];
+
+  networking.hostName = "vps1";
+
   boot.loader.grub = {
-    # no need to set devices, disko will add all devices that have a EF02 partition to the list already
-    # devices = [ ];
+    enable = true;
     efiSupport = true;
     efiInstallAsRemovable = true;
   };
-  services.openssh.enable = true;
+
+  services.openssh = {
+    enable = true;
+    settings = {
+      PasswordAuthentication = false;
+      PermitRootLogin = "prohibit-password";
+    };
+  };
 
   environment.systemPackages = map lib.lowPrio [
     pkgs.curl
     pkgs.gitMinimal
+    pkgs.vim
   ];
 
-  users.users.root.openssh.authorizedKeys.keys =
-  [
-    # change this to your ssh key
-    "# CHANGE"
-  ] ++ (args.extraPublicKeys or []); # this is used for unit-testing this module and can be removed if not needed
+  users.users.root.openssh.authorizedKeys.keys = keys;
 
-  system.stateVersion = "24.05";
+  users.users.akmal = {
+    isNormalUser = true;
+    extraGroups = [ "wheel" ];
+    openssh.authorizedKeys.keys = keys;
+  };
+
+  security.sudo.wheelNeedsPassword = false;
+
+  networking.firewall = {
+    enable = true;
+    allowedTCPPorts = [ 22 ];
+  };
+
+  zramSwap.enable = true;
+
+  system.stateVersion = "26.05";
 }
