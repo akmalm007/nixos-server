@@ -36,6 +36,7 @@ in
     pkgs.curl
     pkgs.gitMinimal
     pkgs.vim
+    pkgs.fastfetch
   ];
 
   users.users.root.openssh.authorizedKeys.keys = keys;

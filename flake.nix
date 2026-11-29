@@ -32,6 +32,15 @@
             ./disk-config.nix
             ./configuration.nix
             ./hardware-configuration.nix
+            home-manager.nixosModules.home-manager
+            {
+                home-manager = {
+                    useGlobalPkgs = true;
+                    useUserPackages = true;
+                    users.vps1 = import ./home.nix;
+                    backupFileExtension = "backup";
+                };
+            }
           ];
         };
 
