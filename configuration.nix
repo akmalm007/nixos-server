@@ -59,7 +59,7 @@ in
     enable = true;
     extraFlags = [
       "--write-kubeconfig-mode=644"
-    ]
+    ];
   };
 
   zramSwap.enable = true;
