@@ -37,6 +37,7 @@ in
     pkgs.gitMinimal
     pkgs.vim
     pkgs.fastfetch
+    pkgs.tmux
   ];
 
   users.users.root.openssh.authorizedKeys.keys = keys;
