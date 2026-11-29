@@ -51,7 +51,7 @@ in
   security.sudo.wheelNeedsPassword = false;
 
   networking.firewall = {
-    enable = true;
+    enable = false;
     allowedTCPPorts = [ 22 80 443 ];
     allowedUDPPorts = [ 27015 ];
   };
