@@ -52,7 +52,12 @@ in
   networking.firewall = {
     enable = true;
     allowedTCPPorts = [ 22 ];
+    allowedUDPPorts = [ 27015 ];
   };
+
+  services.k3s = {
+    enable = true;
+  }
 
   zramSwap.enable = true;
 
