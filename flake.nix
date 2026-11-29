@@ -32,6 +32,7 @@
             ./disk-config.nix
             ./configuration.nix
             ./hardware-configuration.nix
+            ./game-server.nix
             home-manager.nixosModules.home-manager
             {
                 home-manager = {
