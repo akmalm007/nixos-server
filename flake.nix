@@ -37,7 +37,7 @@
                 home-manager = {
                     useGlobalPkgs = true;
                     useUserPackages = true;
-                    users.vps1 = import ./home.nix;
+                    users.akmal = import ./home.nix;
                     backupFileExtension = "backup";
                 };
             }
