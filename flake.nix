@@ -8,7 +8,7 @@
           inputs.nixpkgs.follows = "nixpkgs";
         };
         home-manager = {
-            url = "github:nix-community/home-manager/release-26.05";
+            url = "github:nix-community/home-manager/release-unstable";
             inputs.nixpkgs.follows = "nixpkgs";
         };
         nixos-facter-modules.url = "github:numtide/nixos-facter-modules";
