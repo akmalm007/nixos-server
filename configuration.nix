@@ -52,8 +52,12 @@ in
 
   networking.firewall = {
     enable = true;
-    allowedTCPPorts = [ 22 ];
+    allowedTCPPorts = [ 22 "http" "https" ];
     allowedUDPPorts = [ 27015 ];
+  };
+
+  services.nginx = {
+    enable = true;
   };
 
   services.k3s = {
