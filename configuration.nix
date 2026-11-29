@@ -58,6 +58,14 @@ in
 
   services.nginx = {
     enable = true;
+    virtualHosts."_" = {
+      default = true;
+      listen = [ { addr = "0.0.0.0"; port = 80; } ];
+      locations."/" = {
+        return = "200 'nginx is reachable on port 80\\n'";
+        extraConfig = "add_header Content-Type text/plain;";
+      };
+    };
   };
 
   services.k3s = {
