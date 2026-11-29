@@ -9,7 +9,7 @@
       enable = true;
       shellAliases = {
           btw = "echo i use nixos,btw";
-          k = kubectl;
+          k = "kubectl";
         };
       };
 }
