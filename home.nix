@@ -2,7 +2,7 @@
 
 {
     home.username = "akmal";
-    home.homeDirectory = "/home/vps1";
+    home.homeDirectory = "/home/akmal";
     programs.git.enable = true;
     home.stateVersion = "26.05";
     programs.bash = {
